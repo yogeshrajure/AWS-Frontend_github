@@ -1,0 +1,219 @@
+#dashboard {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #0d1117;
+  min-height: calc(100vh - 60px);
+}
+
+/* Sidebar Sections */
+aside {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 20px;
+  height: fit-content;
+}
+
+aside h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #30363d;
+}
+
+/* Suggested Repositories */
+aside > div {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+aside > div:hover {
+  border-color: #58a6ff;
+  background: #161b22;
+}
+
+aside > div h4:first-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: #58a6ff;
+  margin: 0 0 4px 0;
+}
+
+aside > div h4:last-child {
+  font-size: 12px;
+  font-weight: 400;
+  color: #8b949e;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Events List */
+aside ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+aside ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid #30363d;
+}
+
+aside ul li:last-child {
+  border-bottom: none;
+}
+
+aside ul li p {
+  margin: 0;
+  font-size: 13px;
+  color: #e6edf3;
+}
+
+/* Main Section */
+main {
+  background: #0d1117;
+}
+
+main h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #e6edf3;
+  margin: 0 0 20px 0;
+}
+
+/* Search Bar */
+#search {
+  margin-bottom: 24px;
+}
+
+#search input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+#search input:focus {
+  outline: none;
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+}
+
+#search input::placeholder {
+  color: #8b949e;
+}
+
+/* Repository Cards */
+main > div {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+main > div:hover {
+  border-color: #58a6ff;
+  background: #1c2128;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+main > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #58a6ff;
+  border-radius: 6px 0 0 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+main > div:hover::before {
+  opacity: 1;
+}
+
+/* Repository Title */
+main > div h4:first-child {
+  font-size: 16px;
+  font-weight: 600;
+  color: #58a6ff;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+main > div h4:first-child::before {
+  content: "📁";
+  font-size: 18px;
+}
+
+/* Repository Description */
+main > div h4:last-child {
+  font-size: 13px;
+  font-weight: 400;
+  color: #8b949e;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Empty State */
+main .empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8b949e;
+}
+
+main .empty-state h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #e6edf3;
+}
+
+main .empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  #dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #dashboard {
+    padding: 16px;
+  }
+
+  main h2 {
+    font-size: 20px;
+  }
+}
